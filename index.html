@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✦ Edward-Night ✦ Snitch de Amor</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: #0a0618;
+            cursor: pointer;
+            user-select: none;
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        /* Estrellas de fondo */
+        .star {
+            position: absolute;
+            background: radial-gradient(circle, #c084fc, #7c3aed);
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: twinkle 3s ease-in-out infinite;
+            z-index: 0;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.2); }
+        }
+
+        #snitch-container {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            animation: snitchunGrow 3s ease-out;
+        }
+
+        @keyframes snitchunGrow {
+            0% {
+                transform: translate(-50%, -50%) scale(3);
+            }
+            60% {
+                transform: translate(-50%, -50%) scale(6);
+            }
+            70% {
+                transform: translate(-50%, -50%) scale(1.5);
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        #snitch {
+            position: relative;
+            width: 24px;
+            height: 24px;
+            background: radial-gradient(circle at 30% 30%, #c084fc, #7c3aed, #6d28d9);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            border-radius: 50%;
+            animation: glow 2s infinite alternate;
+            z-index: 2;
+            box-shadow: inset 0 0 20px rgba(168, 85, 247, 0.3);
+        }
+
+        .wing {
+            position: absolute;
+            top: 50%;
+            transform-origin: 0 50%;
+            width: 50px;
+            height: 6px;
+            background: rgba(168, 85, 247, 0.7);
+            z-index: 1;
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.3);
+        }
+
+        .wing-left {
+            left: 1px;
+            top: 10px;
+            border-radius: 100% 50% 50% 100% / 100%;
+            transform: rotate(180deg);
+            animation: flutter-left 0.01s infinite alternate;
+        }
+
+        .wing-right {
+            left: 20px;
+            top: 10px;
+            border-radius: 100% 50% 50% 100% / 100%;
+            animation: flutter-right 0.001s infinite alternate;
+        }
+
+
+        @keyframes flutter-left {
+            0% { transform: translateY(-50%) rotate(250deg); }
+            100% { transform: translateY(-50%) rotate(160deg); }
+        }
+
+
+        @keyframes flutter-right {
+            0% { transform: translateY(-50%) rotate(-60deg); }
+            100% { transform: translateY(-50%) rotate(20deg); }
+        }
+            
+        /* Estilo mejorado para partículas */
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+            transition: opacity 1s ease-out;
+        }
+
+        .explosion-particle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 1;
+            animation: twinkle 1s forwards;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; transform: scale(0.1); }
+        }
+
+        .trail {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            filter: drop-shadow(0 0 10px rgba(168, 85, 247, 0.6));
+            background: rgba(168, 85, 247, 0.336);
+            z-index: 1;
+            transition: opacity 0.8s;
+        }
+
+        @keyframes glow {
+            0% { box-shadow: 0 0 10px 5px rgba(168, 85, 247, 0.3); }
+            100% { box-shadow: 0 0 50px 8px rgba(168, 85, 247, 0.8); }
+        }
+
+        #message {
+            position: fixed;
+            bottom: 80px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: #c084fc;
+            font-family: 'Georgia', serif;
+            font-size: 18px;
+            opacity: 0.8;
+            text-shadow: 0 0 20px rgba(168, 85, 247, 0.3);
+            z-index: 100;
+        }
+
+        #score {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            color: #c084fc;
+            font-family: 'Georgia', serif;
+            font-size: 24px;
+            text-shadow: 0 0 20px rgba(168, 85, 247, 0.5);
+            z-index: 100;
+        }
+
+        /* Créditos Edward-Night */
+        .credits {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Pacifico', cursive;
+            font-size: 1.1rem;
+            color: #c084fc;
+            text-shadow: 0 0 15px rgba(168,85,247,0.8), 0 0 30px rgba(124,58,237,0.5);
+            z-index: 100;
+            background: rgba(10, 6, 24, 0.7);
+            backdrop-filter: blur(8px);
+            padding: 8px 25px;
+            border-radius: 50px;
+            border: 1px solid rgba(168,85,247,0.3);
+            animation: creditsGlow 3s ease-in-out infinite alternate;
+            pointer-events: none;
+        }
+
+        @keyframes creditsGlow {
+            0% { text-shadow: 0 0 15px rgba(168,85,247,0.8); }
+            100% { text-shadow: 0 0 25px rgba(168,85,247,1), 0 0 40px rgba(124,58,237,0.8); }
+        }
+
+        @media (max-width: 600px) {
+            #message {
+                font-size: 14px;
+                bottom: 60px;
+            }
+            #score {
+                font-size: 18px;
+            }
+            .credits {
+                font-size: 0.8rem;
+                padding: 6px 15px;
+                bottom: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Estrellas de fondo -->
+    <div id="stars-container"></div>
+
+    <div id="snitch-container">
+        <div id="snitch"></div>
+        <div class="wing wing-left"></div>
+        <div class="wing wing-right"></div>
+    </div>
+    <div id="message">💜 ¡Intenta atrapar la Snitch del Amor! (Haz clic cerca de ella) 💜</div>
+    <div id="score">💜 0</div>
+    
+    <!-- Créditos -->
+    <div class="credits">✦ Hecho por Edward-Night ✦</div>
+
+    <audio id="flutter-sound" src="flutter.mp3" loop preload="auto"></audio>
+    <script>
+        // Crear estrellas de fondo
+        function createStars() {
+            const container = document.getElementById('stars-container');
+            for (let i = 0; i < 80; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + 'vw';
+                star.style.top = Math.random() * 100 + 'vh';
+                star.style.width = (Math.random() * 3 + 1) + 'px';
+                star.style.height = star.style.width;
+                star.style.animationDelay = Math.random() * 3 + 's';
+                star.style.animationDuration = (Math.random() * 2 + 1) + 's';
+                container.appendChild(star);
+            }
+        }
+        createStars();
+
+        // Configuración
+        const snitchContainer = document.getElementById('snitch-container');
+        const snitch = document.getElementById('snitch');
+        const scoreElement = document.getElementById('score');
+        const maxSpeed = 120;
+        const normalSpeed = 15;
+        const escapeSpeed = 26;
+        const escapeDistance = 200;
+        const mouseDetectionRadius = 200;
+        
+        // Variables de estado
+        let snitchX = window.innerWidth / 2 - window.innerWidth / 2;
+        let snitchY = window.innerHeight / 2 - window.innerHeight / 2;
+        let targetX = window.innerWidth / 2;
+        let targetY = window.innerHeight / 2;
+        let velocityX = 0;
+        let velocityY = 0;
+        let mouseX = 0;
+        let mouseY = 0;
+        let escaping = false;
+        let attempts = 0;
+        let trailElements = [];
+        let catched = false;
+        let lastVelocityX = 0;
+        let lastVelocityY = 0;
+        let particles = [];
+        let score = 0;
+
+        const flutterSound = document.getElementById('flutter-sound');
+        const minVolume = 0.4;
+        const maxVolume = 1;
+        let currentSpeed = 0;
+
+        // Iniciar el sonido con el volumen mínimo
+        flutterSound.volume = minVolume;
+                
+        // Inicialización
+        updateSnitchPosition();
+        createNewTarget();
+
+        document.addEventListener('click', () => {
+            // Necesitamos interacción del usuario para iniciar el audio en muchos navegadores
+            flutterSound.play().catch(e => console.log('Error al reproducir audio:', e));
+        }, { once: true });
+        
+        // Seguimiento del ratón
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            
+            const distance = getDistanceToMouse();
+            
+            // Si el ratón está demasiado cerca, esquivar
+            if (distance < mouseDetectionRadius && !escaping) {
+                escape();
+            }
+        });
+        
+        // Click para intentar atrapar
+        document.addEventListener('mousedown', (e) => {
+            const dx = e.clientX - snitchX;
+            const dy = e.clientY - snitchY;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+            
+            if (distance < 80) {
+                catched = true;
+                score++;
+                scoreElement.textContent = '💜 ' + score;
+                createExplosion(snitchX, snitchY, 30, 'capture'); // Explosión de captura
+            }
+        });
+        
+        // soltar snitch
+        document.addEventListener('mouseup', () => {
+            if (catched) {
+                catched = false;
+                createExplosion(snitchX, snitchY, 20, 'release'); // Explosión de liberación
+            }
+        });
+
+        window.addEventListener('beforeunload', () => {
+            flutterSound.pause();
+        });
+        
+        // Bucle principal
+        function update() {
+            if (catched) {
+                targetX = mouseX;
+                targetY = mouseY;
+                velocityX = 0;
+                velocityY = 0;
+                snitchX = mouseX;
+                snitchY = mouseY;
+                updateSnitchPosition();
+                flutterSound.volume = minVolume;
+                updateParticles();
+                requestAnimationFrame(update);
+                return;
+            }
+
+            // Guardar velocidad anterior para detectar cambios bruscos
+            const previousVelocityX = velocityX;
+            const previousVelocityY = velocityY;
+
+            currentSpeed = Math.sqrt(velocityX * velocityX + velocityY * velocityY);
+            const speedRatio = Math.min(currentSpeed / maxSpeed, 1.0);
+            const volumeLevel = minVolume + (maxVolume - minVolume) * speedRatio;
+            flutterSound.volume = volumeLevel;
+
+            // Movimiento de Perlin Noise simulado con movimiento aleatorio suave
+            const dx = targetX - snitchX;
+            const dy = targetY - snitchY;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+            
+            // Si está cerca del objetivo, crear uno nuevo
+            if (distance < 50) {
+                velocityX = Math.random() * 10;
+                velocityY = Math.random() * 10;
+                if (Math.random() < 0.2) {
+                    createNewTarget();
+                }
+            } else {          
+                // Aplicar velocidad hacia el objetivo
+                const speed = escaping ? escapeSpeed : normalSpeed;
+                velocityX = velocityX * 0.95 + dx * 0.05 * speed / 30;
+                velocityY = velocityY * 0.95 + dy * 0.05 * speed / 30;
+                
+                // Limitar velocidad
+                const currentSpeed = Math.sqrt(velocityX * velocityX + velocityY * velocityY);
+                if (currentSpeed > maxSpeed) {
+                    velocityX = (velocityX / currentSpeed) * maxSpeed;
+                    velocityY = (velocityY / currentSpeed) * maxSpeed;
+                }
+            }
+                
+            // Detectar cambio brusco de dirección
+            const velocityChangeMagnitude = Math.sqrt(
+                Math.pow(velocityX - previousVelocityX, 2) + 
+                Math.pow(velocityY - previousVelocityY, 2)
+            );
+        
+            if (velocityChangeMagnitude > 8 && !escaping && Math.random() < 0.3) {
+                createExplosion(snitchX, snitchY, 0.5* velocityChangeMagnitude, 'direction');
+            }
+            
+            // Actualizar posición
+            snitchX += velocityX;
+            snitchY += velocityY;
+            
+            // Mantener dentro de los límites y rebotar
+            // Solo rebote sin partículas en los bordes
+            if (snitchX < 20) { 
+                snitchX = 20; 
+                velocityX = -velocityX * 0.8; // Rebote con pérdida de energía
+            }
+            if (snitchX > window.innerWidth - 20) { 
+                snitchX = window.innerWidth - 20; 
+                velocityX = -velocityX * 0.8;
+            }
+            if (snitchY < 20) { 
+                snitchY = 20; 
+                velocityY = -velocityY * 0.8;
+            }
+            if (snitchY > window.innerHeight - 20) { 
+                snitchY = window.innerHeight - 20; 
+                velocityY = -velocityY * 0.8;
+            }
+            
+            // Actualizar posición visual
+            updateSnitchPosition();
+            
+            // Crear partículas según velocidad (con menor frecuencia)
+            const particleChance = Math.min(0.1, currentSpeed / maxSpeed / 3);
+            if (Math.random() < particleChance) {
+                createVelocityBasedParticle();
+            }
+            
+            // Finalizar el escape después de un tiempo
+            if (escaping) {
+                setTimeout(() => {
+                    escaping = false;
+                }, 500);
+            }
+            
+            // Actualizar todas las partículas
+            updateParticles();
+            
+            requestAnimationFrame(update);
+        }
+        
+        // Crear un nuevo objetivo aleatorio
+        function createNewTarget() {
+            // Objetivo aleatorio dentro de la pantalla
+            targetX = Math.random() * (window.innerWidth - 100) + 50;
+            targetY = Math.random() * (window.innerHeight - 100) + 50;
+            
+            // Pequeña pausa y vibración
+            if (Math.random() < 0.1) {
+                velocityX = 1;
+                velocityY = 1;
+            }
+        }
+        
+        // Escape al detectar el ratón cerca
+        function escape() {
+            if (escaping) return;
+            
+            escaping = true;
+            
+            // Calcular dirección de escape (alejarse del ratón)
+            const dx = snitchX - mouseX;
+            const dy = snitchY - mouseY;
+            const distance = Math.sqrt(dx * dx + dy * dy) || 1;
+            
+            // Establecer nuevo objetivo lejos del ratón
+            targetX = snitchX + (dx / distance) * escapeDistance;
+            targetY = snitchY + (dy / distance) * escapeDistance;
+            
+            // Asegurarse de que está dentro de los límites
+            targetX = Math.max(50, Math.min(window.innerWidth - 50, targetX));
+            targetY = Math.max(50, Math.min(window.innerHeight - 50, targetY));
+            
+            // Impulso inmediato para escapar
+            velocityX += (dx / distance) * escapeSpeed * 0.5;
+            velocityY += (dy / distance) * escapeSpeed * 0.5;
+            
+            // Explosión al escapar
+            createExplosion(snitchX, snitchY, 5, 'escape');
+        }
+        
+        // Actualizar la posición visual de la Snitch
+        function updateSnitchPosition() {
+            snitchContainer.style.left = snitchX + 'px';
+            snitchContainer.style.top = snitchY + 'px';
+        }
+        
+        // Obtener distancia al ratón
+        function getDistanceToMouse() {
+            const dx = mouseX - snitchX;
+            const dy = mouseY - snitchY;
+            return Math.sqrt(dx * dx + dy * dy);
+        }
+        
+        // Sistema de partículas mejorado
+        function createVelocityBasedParticle() {
+            const speed = Math.sqrt(velocityX * velocityX + velocityY * velocityY);
+            const size = Math.max(3, Math.min(8, speed / 15));
+            
+            // Colores morados/rosas
+            const colors = ['#c084fc', '#a855f7', '#ec4899', '#7c3aed', '#f472b6', '#8b5cf6'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            
+            // Posición ligeramente aleatoria alrededor de la Snitch
+            const offsetX = (Math.random() - 0.5) * 10;
+            const offsetY = (Math.random() - 0.5) * 10;
+            const x = snitchX + offsetX;
+            const y = snitchY + offsetY;
+            
+            particle.style.left = x + 'px';
+            particle.style.top = y + 'px';
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            particle.style.backgroundColor = color;
+            particle.style.boxShadow = `0 0 ${size * 2}px ${size}px ${color}80`;
+            
+            document.body.appendChild(particle);
+            
+            // Física de la partícula - menos rebote y menor tiempo de vida
+            const particleObj = {
+                element: particle,
+                x: x,
+                y: y,
+                vx: -velocityX * 0.2 + (Math.random() - 0.5) * 1,
+                vy: -velocityY * 0.2 + (Math.random() - 0.5) * 1,
+                size: size,
+                age: 0,
+                maxAge: 20 + Math.random() * 30, // Vida más corta
+                gravity: 0.03, // Menos gravedad
+                elasticity: 0.3 // Menos rebote
+            };
+            
+            particles.push(particleObj);
+        }
+        
+        // Crear explosión de partículas (con menos cantidad)
+        function createExplosion(x, y, count, type) {
+            // Reducir la cantidad de partículas
+            count = Math.floor(count * 0.5);
+            const colors = ['#c084fc', '#a855f7', '#ec4899', '#7c3aed', '#f472b6', '#8b5cf6', '#d946ef'];
+            
+            for (let i = 0; i < count; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'explosion-particle';
+                
+                // Tamaño basado en tipo
+                let size, color;
+                
+                // Usar solo colores morados/rosas para todos los tipos
+                if (type === 'escape') {
+                    size = 3 + Math.random() * 3;
+                    color = colors[Math.floor(Math.random() * colors.length)];
+                } else if (type === 'capture') {
+                    size = 4 + Math.random() * 4;
+                    color = '#c084fc';
+                } else {
+                    size = 3 + Math.random() * 3;
+                    color = colors[Math.floor(Math.random() * colors.length)];
+                }
+                
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.backgroundColor = color;
+                particle.style.boxShadow = `0 0 ${size * 2}px ${size}px ${color}80`;
+                
+                // Posición exacta con pequeña variación
+                const offsetX = (Math.random() - 0.5) * 10;
+                const offsetY = (Math.random() - 0.5) * 10;
+                particle.style.left = (x + offsetX) + 'px';
+                particle.style.top = (y + offsetY) + 'px';
+                
+                document.body.appendChild(particle);
+                
+                // Velocidad en dirección aleatoria
+                const angle = Math.random() * Math.PI * 2;
+                let speed;
+                
+                if (type === 'direction' || type === 'escape') {
+                    speed = 1 + Math.random() * 5;
+                } else if (type === 'capture') {
+                    speed = 3 + Math.random() * 8;
+                } else if (type === 'release') {
+                    speed = 2 + Math.random() * 6;
+                } else if (type === 'bounce') {
+                    speed = 1 + Math.random() * 3;
+                }
+                
+                const particleObj = {
+                    element: particle,
+                    x: x + offsetX,
+                    y: y + offsetY,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    size: size,
+                    age: 0,
+                    maxAge: 40 + Math.random() * 20,
+                    gravity: type === 'bounce' ? 0.1 : 0.05,
+                    elasticity: 0.7
+                };
+                
+                particles.push(particleObj);
+                
+                // Autodestrucción
+                setTimeout(() => {
+                    if (document.body.contains(particle)) {
+                        particle.remove();
+                    }
+                }, 1000);
+            }
+        }
+        
+        // Actualizar todas las partículas
+        function updateParticles() {
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.age++;
+                
+                if (p.age >= p.maxAge) {
+                    p.element.remove();
+                    particles.splice(i, 1);
+                    continue;
+                }
+                
+                // Aplicar gravedad
+                p.vy += p.gravity;
+                
+                // Actualizar posición
+                p.x += p.vx;
+                p.y += p.vy;
+                
+                // Colisión con bordes (rebote)
+                if (p.x < 0) {
+                    p.x = 0;
+                    p.vx = -p.vx * p.elasticity;
+                } else if (p.x > window.innerWidth) {
+                    p.x = window.innerWidth;
+                    p.vx = -p.vx * p.elasticity;
+                }
+                
+                if (p.y < 0) {
+                    p.y = 0;
+                    p.vy = -p.vy * p.elasticity;
+                } else if (p.y > window.innerHeight) {
+                    p.y = window.innerHeight;
+                    p.vy = -p.vy * p.elasticity;
+                    
+                    // Fricción en el suelo
+                    p.vx *= 0.9;
+                }
+                
+                // Reducir opacidad con la edad
+                const opacity = 1 - (p.age / p.maxAge);
+                
+                // Actualizar visual
+                p.element.style.left = p.x + 'px';
+                p.element.style.top = p.y + 'px';
+                p.element.style.opacity = opacity.toString();
+            }
+            
+            // Limitar el número de partículas para rendimiento (menos partículas)
+            if (particles.length > 100) {
+                const toRemove = particles.splice(0, 30);
+                toRemove.forEach(p => p.element.remove());
+            }
+        }
+        
+        // Crear efecto de estela (mantener para compatibilidad)
+        function createTrail() {
+            const trail = document.createElement('div');
+            trail.className = 'trail';
+            trail.style.left = (snitchX - 4) + 'px';
+            trail.style.top = (snitchY - 4) + 'px';
+            document.body.appendChild(trail);
+            
+            // Desvanecer y eliminar
+            setTimeout(() => {
+                trail.style.opacity = '0';
+                setTimeout(() => {
+                    trail.remove();
+                }, 800);
+            }, 200);
+            
+            trailElements.push(trail);
+            
+            // Limitar el número de elementos de estela
+            if (trailElements.length > 30) {
+                const oldTrail = trailElements.shift();
+                oldTrail.remove();
+            }
+        }
+        
+        // Manejar cambios de tamaño de ventana
+        window.addEventListener('resize', () => {
+            targetX = Math.min(targetX, window.innerWidth - 50);
+            targetY = Math.min(targetY, window.innerHeight - 50);
+        });
+        
+        // Iniciar el bucle
+        update();
+    </script>
+</body>
+</html>
